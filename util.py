@@ -1,8 +1,9 @@
 import string
 import easyocr
+import torch
 
 # Initialize the OCR reader
-reader = easyocr.Reader(['en'], gpu=False)
+reader = easyocr.Reader(['en'], gpu=torch.cuda.is_available())
 
 # Mapping dictionaries for character conversion
 dict_char_to_int = {'O': '0',
